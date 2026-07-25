@@ -1,20 +1,20 @@
 """Alembic migration environment.
 
-The database URL is taken from application settings rather than alembic.ini so migrations always target the same databasethe app uses.
-``render_as_batch`` is enabled for SQLite to support migrations that alter tables.  
-
+The database URL is taken from application settings rather than alembic.ini,
+so migrations always target the same database the app uses. ``render_as_batch``
+is enabled for SQLite to support migrations that alter tables.
 """
 
 from __future__ import annotations
 
 from logging.config import fileConfig
 
-from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+import app.models  # noqa: F401 - imported for metadata registration
+from alembic import context
 from app.config.settings import get_settings
 from app.database.base import Base
-import app.models # noqa: F401 - imported for metadata registration
 
 config = context.config
 

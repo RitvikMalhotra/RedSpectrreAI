@@ -38,9 +38,21 @@ def configure_logging(settings: Settings) -> None:
                 "handlers": ["console"],
             },
             "loggers": {
-                "uvicorn": {"level": settings.log_level, "handlers": ["console"], "propagate": False},
-                "uvicorn.error": {"level": settings.log_level, "handlers": ["console"], "propagate": False},
-                "uvicorn.access": {"level": "WARNING", "handlers": ["console"], "propagate": False},
+                "uvicorn": {
+                    "level": settings.log_level,
+                    "handlers": ["console"],
+                    "propagate": False,
+                },
+                "uvicorn.error": {
+                    "level": settings.log_level,
+                    "handlers": ["console"],
+                    "propagate": False,
+                },
+                "uvicorn.access": {
+                    "level": "WARNING",
+                    "handlers": ["console"],
+                    "propagate": False,
+                },
                 "sqlalchemy.engine": {
                     "level": "INFO" if settings.sql_echo else "WARNING",
                     "handlers": ["console"],
