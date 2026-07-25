@@ -6,19 +6,20 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware  
+from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.api.router import api_router
-from app.config.logging import get_logger, configure_logging
+from app.config.logging import configure_logging, get_logger
 from app.config.settings import Settings, get_settings
 from app.utils.exception_handlers import register_exception_handlers
 
 logger = get_logger(__name__)
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Run startup and shutdown work"""
+    """Run startup and shutdown work."""
     settings: Settings = app.state.settings
     settings.ensure_directories()
     logger.info(
@@ -29,13 +30,15 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         "sqlite" if settings.is_sqlite else "postgresql",
     )
     yield
-    logger.info("Shutting down %s v%s", settings.app_name,)
+    logger.info("Shutting down %s", settings.app_name)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
-    """Build the FastAPI Application
+    """Build the FastAPI application.
 
-    Written as a factory so tests can construct an isolated instance rather than importing a module-level global."""
+    Written as a factory so tests can construct an isolated instance rather than
+    importing a module-level global.
+    """
     settings = settings or get_settings()
     configure_logging(settings)
 
@@ -43,18 +46,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title=settings.app_name,
         version=__version__,
         description=(
-            "AI-assisted red team workspace. Decision support and documentation for security testing and adversary emulation."
+            "AI-assisted red team workspace. Decision support and documentation "
+            "for authorised security assessments only."
         ),
         docs_url="/docs",
         redoc_url="/redoc",
         openapi_url="/openapi.json",
-        lifespan=lifespan,)
-    
+        lifespan=lifespan,
+    )
     app.state.settings = settings
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins = settings.cors_origins,
+        allow_origins=settings.cors_origins,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -65,15 +69,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     return app
 
+
 app = create_app()
 
-if __name__ == "__main__":
+
+if __name__ == "__main__":  # pragma: no cover
     import uvicorn
 
-    settings = get_settings()
+    _settings = get_settings()
     uvicorn.run(
         "app.main:app",
-        host=settings.host,
-        port=settings.port,
-        reload=settings.debug,
+        host=_settings.host,
+        port=_settings.port,
+        reload=_settings.debug,
     )
