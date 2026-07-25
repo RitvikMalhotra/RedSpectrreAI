@@ -16,11 +16,11 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
+import app.models
 from app.config.settings import Environment, Settings, get_settings
 from app.database.base import Base
 from app.database.session import get_db
 from app.main import create_app
-import app.models  # noqa: F401  - registers metadata
 
 
 @pytest.fixture(scope="session")
