@@ -46,3 +46,16 @@ class ExternalServiceError(AppError):
 
     status_code = 502
     error_code = "external_service_error"
+
+
+class UnauthorizedError(AppError):
+    """The request lacks valid authentication."""
+
+    status_code = 401
+    error_code = "unauthorized"
+
+
+class ScopeNotAuthorizedError(ConflictError):
+    """The target assessment has not been marked as authorised for testing."""
+
+    error_code = "scope_not_authorized"

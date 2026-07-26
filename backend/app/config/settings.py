@@ -108,6 +108,10 @@ class Settings(BaseSettings):
         """Create runtime directories that the application expects to exist."""
         self.storage_dir.mkdir(parents=True, exist_ok=True)
 
+    # -- Auth ---------------------------------------------------------------
+    app_password: str = "changeme"
+    session_secret: str = "dev-only-change-this-secret-before-real-use"
+    session_max_age_days: int = 30
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

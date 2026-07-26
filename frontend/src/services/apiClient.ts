@@ -2,12 +2,12 @@
  * Typed HTTP client.
  *
  * All network access goes through this module so that base URL handling, JSON
- * parsing and error normalisation exist in exactly one place.
+ * parsing, error normalisation, and cookie behaviour exist in exactly one place.
  */
 
 import type { ApiErrorBody } from '@/types/api';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000/api/v1';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -56,6 +56,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     response = await fetch(`${BASE_URL}${path}`, {
       method,
       signal,
+      credentials: 'include',
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
@@ -78,7 +79,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
 
 export const apiClient = {
   get: <T>(path: string, signal?: AbortSignal) => request<T>(path, { method: 'GET', signal }),
-  post: <T>(path: string, body: unknown) => request<T>(path, { method: 'POST', body }),
+  post: <T>(path: string, body?: unknown) => request<T>(path, { method: 'POST', body }),
   patch: <T>(path: string, body: unknown) => request<T>(path, { method: 'PATCH', body }),
   delete: <T>(path: string) => request<T>(path, { method: 'DELETE' }),
 };

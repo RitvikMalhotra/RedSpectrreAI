@@ -14,8 +14,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', to: '/', enabled: true },
-  { label: 'Assessments', to: '/assessments', enabled: false },
-  { label: 'Targets', to: '/targets', enabled: false },
+  { label: 'Assessments', to: '/assessments', enabled: true },
   { label: 'Reconnaissance', to: '/recon', enabled: false },
   { label: 'Findings', to: '/findings', enabled: false },
   { label: 'AI Analysis', to: '/ai', enabled: false },

@@ -25,13 +25,15 @@ from app.main import create_app
 
 @pytest.fixture(scope="session")
 def settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
-    """Settings pointed at a throwaway SQLite database."""
+    """Settings pointed at a throwaway SQLite database with a known test password."""
     db_path: Path = tmp_path_factory.mktemp("db") / "test.db"
     return Settings(
         environment=Environment.TESTING,
         debug=False,
         database_url=f"sqlite:///{db_path}",
         storage_dir=tmp_path_factory.mktemp("storage"),
+        app_password="test-password-123",
+        session_secret="test-session-secret-key-not-for-production-use",
     )
 
 
@@ -82,3 +84,11 @@ def client(app: FastAPI) -> Iterator[TestClient]:
     """HTTP client bound to the test application."""
     with TestClient(app) as test_client:
         yield test_client
+
+
+@pytest.fixture
+def auth_client(client: TestClient, settings: Settings) -> TestClient:
+    """A TestClient that has already logged in and holds a valid session cookie."""
+    response = client.post("/api/v1/auth/login", json={"password": settings.app_password})
+    assert response.status_code == 200
+    return client
