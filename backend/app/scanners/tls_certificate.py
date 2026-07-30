@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import socket
-import ssl
 from typing import Any
 
 TIMEOUT_SECONDS = 10
