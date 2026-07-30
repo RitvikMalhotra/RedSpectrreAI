@@ -1,8 +1,9 @@
 """Shared pytest fixtures.
 
 Tests run against an isolated SQLite file database created per test session. The
-application's ``get_db`` and ``get_settings`` dependencies are both overridden so
-no test can reach the real development database or the real .env configuration.
+application's ``get_db``, ``get_settings``, and ``get_session_factory`` dependencies
+are all overridden so no test - including background job execution - can reach the
+real development database or the real .env configuration.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from sqlalchemy.orm import Session, sessionmaker
 import app.models
 from app.config.settings import Environment, Settings, get_settings
 from app.database.base import Base
-from app.database.session import get_db
+from app.database.session import get_db, get_session_factory
 from app.main import create_app
 
 
@@ -76,6 +77,7 @@ def app(settings: Settings, session_factory: sessionmaker[Session]) -> FastAPI:
 
     application.dependency_overrides[get_db] = _override_get_db
     application.dependency_overrides[get_settings] = lambda: settings
+    application.dependency_overrides[get_session_factory] = lambda: session_factory
     return application
 
 

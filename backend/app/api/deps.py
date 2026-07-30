@@ -9,15 +9,16 @@ from __future__ import annotations
 from typing import Annotated
 
 from fastapi import Cookie, Depends
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.config.settings import Settings, get_settings
-from app.database.session import get_db
+from app.database.session import get_db, get_session_factory
 from app.services.auth_service import SESSION_COOKIE_NAME, AuthService
 from app.utils.errors import UnauthorizedError
 
 DbSession = Annotated[Session, Depends(get_db)]
 AppSettings = Annotated[Settings, Depends(get_settings)]
+SessionFactory = Annotated[sessionmaker[Session], Depends(get_session_factory)]
 
 
 def require_session(

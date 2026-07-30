@@ -87,3 +87,29 @@ export interface ApiErrorBody {
     details: Record<string, unknown>;
   };
 }
+export type JobStatus = 'pending' | 'running' | 'completed' | 'failed';
+
+export interface Job {
+  id: string;
+  target_id: string;
+  job_type: string;
+  status: JobStatus;
+  error_message: string | null;
+  started_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type FindingCategory = 'dns' | 'http_headers' | 'tls_certificate';
+
+export interface Finding {
+  id: string;
+  target_id: string;
+  job_id: string;
+  category: FindingCategory;
+  title: string;
+  detail: string | null;
+  raw_data: unknown;
+  created_at: string;
+}

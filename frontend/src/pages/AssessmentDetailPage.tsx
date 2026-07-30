@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
+import { TargetRow } from '@/components/TargetRow';
 import { ApiError } from '@/services/apiClient';
 import { useAssessment, useUpdateAssessment } from '@/services/assessments';
 import { useCreateTarget, useDeleteTarget, useTargets } from '@/services/targets';
@@ -153,24 +154,12 @@ export function AssessmentDetailPage() {
         <div className="mt-5 space-y-2">
           {targets && targets.length > 0 ? (
             targets.map((target) => (
-              <div
+              <TargetRow
                 key={target.id}
-                className="flex items-center justify-between rounded-md border border-surface-700 bg-surface-900 px-4 py-3"
-              >
-                <div>
-                  <span className="mr-2 rounded bg-surface-800 px-2 py-0.5 font-mono text-xs text-slate-400">
-                    {target.type}
-                  </span>
-                  <span className="text-sm text-slate-200">{target.value}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => deleteTarget.mutate(target.id)}
-                  className="text-xs text-slate-500 hover:text-accent-soft"
-                >
-                  Remove
-                </button>
-              </div>
+                assessmentId={assessmentId}
+                target={target}
+                onRemove={(targetId) => deleteTarget.mutate(targetId)}
+              />
             ))
           ) : (
             <p className="text-sm text-slate-500">No targets added yet.</p>
